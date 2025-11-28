@@ -1,0 +1,33 @@
+GET http://localhost:8000/api/questions/11
+###
+GET http://localhost:8000/api/questions/
+###
+POST http://localhost:8000/api/questions/ HTTP/1.1
+content-type: application/json
+
+{
+    "question_text": "Mi a fővárosa Magyarországnak?",
+    "difficulty": "easy",
+    "answers": [
+        {"answer_text": "Budapest", "right_answer": true},
+        {"answer_text": "Debrecen", "right_answer": false},
+        {"answer_text": "Szeged", "right_answer": false},
+        {"answer_text": "Pécs", "right_answer": false}
+    ]
+}
+###
+PUT http://localhost:8000/api/questions/1 HTTP/1.1
+content-type: application/json
+
+{
+    "question_text": "Melyik nem REST API kérés?",
+    "difficulty": "easy",
+    "answers": [
+        {"answer_text": "destroy", "right_answer": true},
+        {"answer_text": "get", "right_answer": false},
+        {"answer_text": "put", "right_answer": false},
+        {"answer_text": "post", "right_answer": false}
+    ]
+}
+###
+DELETE http://localhost:8000/api/questions/11
